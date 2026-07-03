@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { addItem } from './CartSlice'
 
@@ -50,6 +51,7 @@ function ProductList() {
   const dispatch = useDispatch()
   const cartItems = useSelector(state => state.cart.items)
   const addedIds = cartItems.map(item => item.id)
+  const [addedToCart, setAddedToCart] = useState({})
   const categories = ['Indoor Plants', 'Outdoor Plants', 'Succulents']
 
   return (
@@ -75,6 +77,7 @@ function ProductList() {
               .filter(plant => plant.category === category)
               .map(plant => {
                 const inCart = addedIds.includes(plant.id)
+                const itemAdded = addedToCart[plant.id] || inCart
                 return (
                   <article key={plant.id} className="product-card">
                     <img src={plant.image} alt={plant.name} />
@@ -83,10 +86,13 @@ function ProductList() {
                       <p className="price">${plant.price.toFixed(2)}</p>
                       <button
                         className="button primary"
-                        onClick={() => dispatch(addItem(plant))}
-                        disabled={inCart}
+                        onClick={() => {
+                          dispatch(addItem(plant))
+                          setAddedToCart(prev => ({ ...prev, [plant.id]: true }))
+                        }}
+                        disabled={itemAdded}
                       >
-                        {inCart ? 'Added' : 'Add to Cart'}
+                        {itemAdded ? 'Added' : 'Add to Cart'}
                       </button>
                     </div>
                   </article>
