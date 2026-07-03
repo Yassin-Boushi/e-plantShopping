@@ -14,7 +14,7 @@ function CartItem({ item, onIncrement, onDecrement, onDelete }) {
           <button onClick={() => onIncrement(item.id)}>+</button>
         </div>
         <button className="button danger" onClick={() => onDelete(item.id)}>
-          Delete
+          Remove
         </button>
       </div>
     </div>

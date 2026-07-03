@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  base: '/paradise-nursery-shop/',
   server: {
     port: 5173
   }

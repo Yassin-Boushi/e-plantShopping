@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { addToCart } from './CartSlice'
+import { addItem } from './CartSlice'
 
 const plantData = [
   {
@@ -20,14 +20,14 @@ const plantData = [
     id: 'p3',
     name: 'Lavender Shrub',
     price: 28,
-    image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1496839242108-76804f97fd14?auto=format&fit=crop&w=800&q=80',
     category: 'Outdoor Plants',
   },
   {
     id: 'p4',
     name: 'Olive Tree',
     price: 55,
-    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1544213456-bdc8f7b398f4?auto=format&fit=crop&w=800&q=80',
     category: 'Outdoor Plants',
   },
   {
@@ -83,7 +83,7 @@ function ProductList() {
                       <p className="price">${plant.price.toFixed(2)}</p>
                       <button
                         className="button primary"
-                        onClick={() => dispatch(addToCart(plant))}
+                        onClick={() => dispatch(addItem(plant))}
                         disabled={inCart}
                       >
                         {inCart ? 'Added' : 'Add to Cart'}

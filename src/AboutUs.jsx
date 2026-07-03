@@ -3,13 +3,13 @@ function AboutUs() {
     <section className="about-card">
       <h2>About Paradise Nursery</h2>
       <p>
-        Paradise Nursery brings lush, healthy plants into your home and outdoor spaces.
-        Our curated collection includes indoor favorites, bright outdoor varieties,
-        and easy-care succulents for every gardener.
+        Paradise Nursery is a plant shop creating vibrant green spaces for home and garden.
+        We offer indoor plants, outdoor plant varieties, and succulents for every room
+        and every level of plant parent.
       </p>
       <p>
-        We design beautiful plant experiences for every level of plant parent, with
-        friendly guidance, modern arrangements, and reliable delivery.
+        Our mission is to help customers build a paradise of healthy plants with simple care,
+        beautiful styling, and thoughtful selections for modern lifestyles.
       </p>
     </section>
   )

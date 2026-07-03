@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { Routes, Route, NavLink, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-import { totalItems, totalPrice, selectCartItems, incrementQuantity, decrementQuantity, removeFromCart } from './CartSlice'
+import { totalItems, totalPrice, selectCartItems, removeItem, updateQuantity } from './CartSlice'
 import AboutUs from './AboutUs'
 import ProductList from './ProductList'
 import CartItem from './CartItem'
@@ -11,11 +12,11 @@ function Header() {
   return (
     <nav className="main-nav">
       <div className="nav-left">
-        <NavLink to="/products" className="nav-link">
-          Plants
-        </NavLink>
         <NavLink to="/" className="nav-link">
           Home
+        </NavLink>
+        <NavLink to="/products" className="nav-link">
+          Plants
         </NavLink>
       </div>
       <NavLink to="/cart" className="cart-link">
@@ -57,6 +58,7 @@ function CartPage() {
   const count = useSelector(totalItems)
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const [checkoutMessage, setCheckoutMessage] = useState(false)
 
   return (
     <div className="cart-page">
@@ -72,13 +74,20 @@ function CartPage() {
       </header>
 
       <div className="cart-actions-top">
-        <button className="button" onClick={() => navigate('/products')}>
+        <button
+          className="button"
+          onClick={() => {
+            setCheckoutMessage(false)
+            navigate('/products')
+          }}
+        >
           Continue Shopping
         </button>
-        <button className="button secondary" onClick={() => alert('Coming Soon')}>
+        <button className="button secondary" onClick={() => setCheckoutMessage(true)}>
           Checkout
         </button>
       </div>
+      {checkoutMessage && <div className="checkout-note">Coming Soon</div>}
 
       {items.length === 0 ? (
         <div className="empty-cart">
@@ -90,9 +99,9 @@ function CartPage() {
             <CartItem
               key={item.id}
               item={item}
-              onIncrement={id => dispatch(incrementQuantity(id))}
-              onDecrement={id => dispatch(decrementQuantity(id))}
-              onDelete={id => dispatch(removeFromCart(id))}
+              onIncrement={id => dispatch(updateQuantity({ id, quantity: item.quantity + 1 }))}
+              onDecrement={id => dispatch(updateQuantity({ id, quantity: item.quantity - 1 }))}
+              onDelete={id => dispatch(removeItem(id))}
             />
           ))}
         </div>
